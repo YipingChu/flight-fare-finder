@@ -1,23 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Link } from "react-router";
 import { ArrowRight, BellRing, Eye, Plane, X } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth-context";
+import { usePageMeta } from "@/lib/page-meta";
 import heroImage from "@/assets/taipei-night-flight.jpg";
-
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Flight Price Notifier | 機票降價通知" },
-      { name: "description", content: "設定航線與目標價，機票降價就通知你。從台北出發的熱門航線，自動追蹤最低票價。" },
-      { property: "og:title", content: "Flight Price Notifier | 機票降價通知" },
-      { property: "og:description", content: "Set a route and a target price — we email you when the fare drops." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
 
 const features = [
   {
@@ -43,7 +30,11 @@ const features = [
   },
 ];
 
-function Index() {
+export default function IndexPage() {
+  usePageMeta(
+    "Flight Price Notifier | 機票降價通知",
+    "設定航線與目標價，機票降價就通知你。從台北出發的熱門航線，自動追蹤最低票價。",
+  );
   const { user, loading } = useAuth();
 
   return (
