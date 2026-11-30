@@ -12,7 +12,6 @@ import type { User } from "@supabase/supabase-js";
 
 import { supabase } from "@/integrations/supabase/client";
 import { AuthProvider } from "@/lib/auth-context";
-import { reportLovableError } from "@/lib/lovable-error-reporting";
 import { RequireAuth } from "@/components/require-auth";
 import IndexPage from "@/pages/index";
 import SignInPage from "@/pages/sign-in";
@@ -45,7 +44,6 @@ function RouteErrorPage() {
   const error = useRouteError();
   useEffect(() => {
     console.error(error);
-    reportLovableError(error, { boundary: "react_router_root_error_element" });
   }, [error]);
 
   return (

@@ -1,4 +1,4 @@
-# Fare Finder Pro
+# Flight Price Notifier (flight-fare-finder)
 
 Build a SaaS landing page + authenticated app shell for Flight Price Notifier (機票降價通知), a product that watches popular flight routes from Taipei and emails the user when the cheapest fare drops to or below their target price — targeted at budget-driven travelers who don't care exactly when they fly, they just want a ticket under their budget.
 
@@ -18,7 +18,7 @@ Card 3: 「隨時取消 (Cancel anytime)」 — 月訂閱制，不想用隨時�
 
 Footer with copyright 「© 2026 Flight Price Notifier」.
 
-Authentication using Lovable's built-in Supabase-style auth (use whatever auth backend Lovable provides by default — Lovable Cloud is fine for this v1; we'll swap to a user-owned Supabase project in a later step):
+Authentication using Supabase Auth (email + password), backed by the project's own Supabase project:
 
 Sign Up page with email + password
 
@@ -48,23 +48,30 @@ Tasteful subtle animations (fade-in on scroll is fine; don't overdo it)
 
 Out of scope for this v1: route-subscription form, target-price input, fare display, payment, custom database tables (do NOT create a subscriptions or profiles table — only use Supabase's default auth.users). Those come in later milestones. Stick to landing page + auth + placeholder dashboard.
 
-This project was built with [Lovable](https://lovable.dev).
+## Tech stack
 
-## Build with Lovable
+- Vite + React 19 single-page app, client-side routing with React Router (`/`, `/sign-in`, `/sign-up`, `/app`)
+- Tailwind CSS v4 + shadcn/ui components
+- Supabase Auth via `@supabase/supabase-js` (single client in `src/integrations/supabase/client.ts`)
+- Static hosting on Vercel (`vercel.json` rewrites all paths to `index.html` so deep links work)
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b53900bb-a7b3-4020-8fca-bdb6687c4f09).
+## Environment variables
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+| Name | Description |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Supabase project URL, e.g. `https://<project-ref>.supabase.co` |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key (`sb_publishable_...`, replaces the legacy anon key; browser-safe, RLS-gated) |
+
+Copy `.env.example` to `.env` for local development. On Vercel, add both variables under
+Project → Settings → Environment Variables (Production and Preview).
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires [Bun](https://bun.sh).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev      # local dev server
+bun run build    # static build to dist/
+bun run preview  # serve dist/ locally
 ```
