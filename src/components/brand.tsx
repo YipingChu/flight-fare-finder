@@ -1,5 +1,5 @@
 import { Plane } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Link } from "react-router";
 
 export function Brand() {
   return (
